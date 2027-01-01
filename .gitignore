@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env
+*.env
+*token*
+*backup*.zip
+DiscordBackup_*.zip
+DiscordYedek_*.zip
+RestoreReport_*.txt
+RoleOrderReport.txt
+discord_api_debug.log
+BotInstall_*.html
+BotInstall_*.txt
+BotKurulum_*.html
+BotKurulum_*.txt
+.restore_state/
