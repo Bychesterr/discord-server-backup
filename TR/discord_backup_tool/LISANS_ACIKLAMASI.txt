@@ -1,0 +1,16 @@
+POLYFORM NONCOMMERCIAL 1.0.0 — TÜRKÇE ÖZET
+===========================================
+
+Bu dosya yalnızca bilgilendirme amaçlı Türkçe özettir; hukuken esas alınacak tam lisans metni aynı klasördeki LICENSE dosyasında bulunan İngilizce PolyForm Noncommercial License 1.0.0 metnidir.
+
+- İzin verilen ticari olmayan amaçlarla yazılımı kullanabilir, değiştirebilir ve lisans koşullarına uyarak kopyalarını dağıtabilirsiniz.
+- Yazılımı kullanırken ve yeniden dağıtırken LICENSE dosyasını ve şu bildirimi korumalısınız:
+  Required Notice: Copyright (c) 2026-2027 ByChester
+- PolyForm lisansı bazı hayır kurumları, eğitim kurumları, kamu araştırma, kamu güvenliği/sağlık, çevre koruma ve devlet kurumlarının kullanımına, finansman kaynağına bakılmaksızın izin verir. Ayrıntı için tam lisansın “Noncommercial Organizations” bölümünü okuyun.
+- Lisansın kendisi tarafından izin verilmeyen ticari kullanımlar için önceden ayrı ve imzalı ticari lisans gerekir.
+- Ticari lisanslarda gelir payı yüzdesi ve gelir matrahı ayrıca yazılı olarak kararlaştırılır. Bu sürümde sabit bir oran yoktur.
+- PolyForm lisansı, üçüncü taraf bağımlılıkların kendi lisanslarını değiştirmez.
+
+Ticari lisans politikası: TICARI-LISANSLAMA.md
+Tam lisans: LICENSE
+Telif: Copyright (c) 2026-2027 ByChester

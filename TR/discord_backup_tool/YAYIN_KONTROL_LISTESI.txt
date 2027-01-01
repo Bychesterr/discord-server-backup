@@ -1,0 +1,14 @@
+YAYIN ÖNCESİ TEST KONTROL LİSTESİ
+=================================
+[ ] Temiz test sunucusunda normal roller silinip sıfırdan oluşturuluyor.
+[ ] Rol izinleri, renkleri, ikonları ve sıraları doğrulanıyor.
+[ ] Botun ve Discord'un yönettiği roller korunuyor.
+[ ] Kanal/kategori yapısı ve kanal izinleri doğrulanıyor.
+[ ] Sunucu adı, simge, banner, splash ve feature kısıtları kontrol ediliyor.
+[ ] AutoMod, Community, hoş geldin ekranı ve onboarding deneniyor.
+[ ] 429 görülürse discord_api_debug.log inceleniyor.
+[ ] RestoreReport ve RoleOrderReport okunuyor.
+[ ] Hem Türkçe hem İngilizce paket temiz Windows kurulumunda deneniyor.
+[ ] Gerçek sunucudan önce silinebilir test sunucusu kullanılıyor.
+
+[ ] Server Members Intent Developer Portal'da açılmışken bağlantı ve bot envanteri testi yapıldı.

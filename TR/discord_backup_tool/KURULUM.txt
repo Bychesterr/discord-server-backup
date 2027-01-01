@@ -1,0 +1,13 @@
+KURULUM (TÜRKÇE)
+================
+
+1. Python 3.10 veya üzerini https://www.python.org/downloads/ adresinden kurun. Windows'ta Python Launcher (py) etkin olsun.
+2. ZIP dosyasını yazma izniniz olan bir klasöre çıkartın.
+3. `Kurulum.bat` dosyasına çift tıklayın. Alternatif komut: `py -m pip install -r requirements.txt`.
+4. https://discord.com/developers/applications adresinde bir uygulama ve Bot oluşturun. Bot tokenini gizli tutun.
+5. Server Members Intent bu program için ZORUNLUDUR. Developer Portal > Bot > Privileged Gateway Intents > Server Members Intent seçeneğini açıp Save Changes düğmesine basın. Presence ve Message Content Intent gerekmez.
+6. OAuth2 üzerinden `bot` ve `applications.commands` kapsamlarıyla botu hem kaynak hem hedef sunucuya ekleyin.
+7. Hedefte botun en yüksek rolünü, yönetmesi gereken normal rollerin üstüne taşıyın. Administrator izinleri rol hiyerarşisi kısıtlamasını kaldırmaz.
+8. `Baslat.bat` dosyasını çalıştırın. Token gizli olarak sorulur.
+
+Güvenlik: Kullanıcı hesabı tokeni kullanmayın. Token ifşa olursa Developer Portal'dan sıfırlayın. Gerçek sunucudan önce test sunucusunda deneyin.

@@ -1,0 +1,13 @@
+INSTALLATION (ENGLISH)
+======================
+
+1. Install Python 3.10 or newer from https://www.python.org/downloads/. Enable the Python Launcher (py) on Windows.
+2. Extract the ZIP to a writable folder.
+3. Double-click `Install.bat`. Manual command: `py -m pip install -r requirements.txt`.
+4. Create an application and bot at https://discord.com/developers/applications. Keep the bot token private.
+5. Server Members Intent is REQUIRED by this program. Enable Developer Portal > Bot > Privileged Gateway Intents > Server Members Intent and click Save Changes. Presence and Message Content intents are not required.
+6. Add the bot to both source and target servers with OAuth2 scopes `bot` and `applications.commands`.
+7. Move the bot's highest role above the ordinary target roles it must manage. Administrator does not bypass Discord role hierarchy restrictions.
+8. Run `Start.bat`. The token is requested through a hidden prompt.
+
+Security: Never use a user-account token. Reset the bot token in the Developer Portal if exposed. Test on a disposable server before using a real server.

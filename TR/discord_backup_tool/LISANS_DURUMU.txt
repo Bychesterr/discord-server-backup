@@ -1,0 +1,8 @@
+LİSANS BİLGİLENDİRMESİ (TÜRKÇE)
+================================
+Bu klasördeki özgün proje kodu ve belgeler, LICENSE dosyasındaki tam hükümlere tabi olarak PolyForm Noncommercial License 1.0.0 kapsamında sunulur.
+Bu lisans tarafından zaten izin verilmeyen ticari kullanımlar başlamadan önce ayrı yazılı ticari lisans gerektirir. Planlanan ticari model, ilişkilendirilebilir gelir üzerinden görüşülerek belirlenecek yüzde payıdır; bu sürümde bir oran belirlenmemiştir.
+Copyright (c) 2026-2027 ByChester
+Required Notice: Copyright (c) 2026-2027 ByChester
+COMMERCIAL-LICENSING-TR.md dosyasına bakın. Ticari lisans iletişim adresi: thebychesterr@gmail.com.
+Üçüncü taraf bağımlılıklar kendi lisanslarına tabidir.

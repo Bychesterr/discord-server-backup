@@ -1,0 +1,152 @@
+USAGE GUIDE
+===========
+
+
+REQUIRED: DISCORD SERVER MEMBERS INTENT
+=======================================
+This program ALWAYS requests the Server Members Intent. If it is not enabled,
+the bot cannot establish its Discord Gateway connection and Discord returns
+4014 Disallowed intent(s).
+
+Enable it as follows:
+1. Open https://discord.com/developers/applications.
+2. Select the bot application used by this program.
+3. Open the Bot page in the left sidebar.
+4. Find the Privileged Gateway Intents section.
+5. Enable Server Members Intent.
+6. Click Save Changes.
+7. Fully close and restart the program; an existing Gateway connection does
+   not automatically pick up the changed setting.
+
+This release requests the GUILDS and GUILD_MEMBERS intents in code. It does NOT
+request Presence Intent or Message Content Intent; you do not need to enable them.
+
+IMPORTANT: This is not the bot account's 2FA setting. 2FA does not cause error
+4014. Error 4014 means the privileged intent requested by the code is not enabled
+in the Developer Portal or has not been approved for the application.
+
+If the Server Members Intent toggle is locked or cannot be enabled, check the
+application's intent-access status in the Discord Developer Portal/Developer
+Support. If Discord requires approval for the application, the intent cannot be
+used until that approval is granted.
+
+Official documentation:
+https://discord.com/developers/docs/events/gateway#gateway-intents
+
+1. START THE TOOL
+- Run `Start.bat`.
+- Paste the bot token into the hidden prompt. The token is not written to a file.
+- The tool lists servers where the bot is present, with their IDs.
+
+2. MENU
+1 = Back up the selected server to ZIP.
+2 = Clean-restore a ZIP backup to the selected target server.
+3 = Back up a source server and copy it to another server.
+4 = Generate a target-specific bot installation page from a ZIP backup.
+0 = Exit.
+
+3. CLEAN RESTORE
+- Create a ZIP backup of the source server.
+- Choose menu item 2 or 3 and enter the target server ID.
+- The tool lists the target channels/categories, ordinary roles, and AutoMod rules scheduled for deletion.
+- Type exactly `DELETE AND RESTORE` at the confirmation prompt.
+- The target's supported current structure is backed up to a separate ZIP first.
+- Manageable target channels/categories and ordinary roles are deleted. Source roles are recreated from scratch with their permissions and supported attributes.
+- `@everyone`, the bot's own role(s), and Discord-/integration-managed roles are preserved.
+- Channel overwrites, server settings, images, AutoMod, and other supported items are then restored.
+
+WARNING: Existing messages and thread contents in deleted target channels are lost. Members are not removed. Message history is not backed up.
+
+4. ROLE ORDER
+- Source roles are recorded in bottom-to-top hierarchy order.
+- The bot's highest target role must be above the roles it manages.
+- The bot's own roles and Discord-managed roles cannot be deleted. If these protected roles are interleaved with the copied hierarchy, a perfect overall match may not be possible.
+- Restore creates `RoleOrderReport.txt`. MATCH: YES means the relative order of copied roles matches.
+
+5. SERVER IMAGES
+- Static server icons can be applied as PNG/JPEG. Animated icons require ANIMATED_ICON; otherwise the first frame is uploaded as PNG.
+- Banners require BANNER; animated banners also require ANIMATED_BANNER.
+- Invite splash requires INVITE_SPLASH; discovery splash requires DISCOVERABLE.
+- If Discord does not grant the target server the required feature, the image is skipped and reported.
+
+7. BOT INSTALLATION
+- A local HTML page for detected bots opens after restore. Use menu item 4 to regenerate it from an older ZIP backup.
+- Each bot must be approved separately through OAuth2. Manage Server permission is required. If Public Bot is disabled, only the application owner can install it.
+- Log, ticket, registration, moderation, and auto-role settings in third-party bot dashboards are generally not copied; the provider must offer an official export/API feature.
+
+8. RATE LIMITS AND TROUBLESHOOTING
+- When a role-create response reports `X-RateLimit-Remaining=0`, the role accepted by that HTTP 200 is saved; the restore pauses before requesting the next role. A 60-second safety ceiling prevents very long internal waits.
+- Resume data is stored in `.restore_state/`. Reopen the program with the same target and same ZIP, then type `RESUME` when prompted. The target is not cleaned again; saved roles are skipped and missing roles continue.
+- Older interrupted runs (for example, v12.1.2) are detected when channels are empty and already-created roles safely match the source. If detected, choose `RESUME`. Keep the newest `discord_api_debug.log` in the same program folder.
+- To update, copy the files inside the ZIP’s `discord_backup_tool` folder over the existing `discord_backup_tool` folder; keep `discord_api_debug.log`, backup ZIPs, and `.restore_state/`.
+- `discord_api_debug.log` contains rate-limit headers and REST diagnostics. Review guild/channel IDs before sharing it. The token/Authorization header is not logged.
+- `.restore_state/` contains local resume files. It does not store the bot token, but it does contain guild and role IDs; never upload it to GitHub or a public location.
+- `RestoreReport_*.txt` lists skipped/failed items; `RoleOrderReport.txt` verifies role order.
+
+6. SERVER IDENTITY DIAGNOSTICS
+- A fresh source backup records the source server name and tries both the REST-fetched Guild metadata and the Gateway-cached Guild assets for icon, banner, invite splash, and discovery splash.
+- Check the backup console's `Image check` line before restoring. If an asset is shown as `yok`/missing, that ZIP does not contain the image; make a new source backup after checking the source server's visible images.
+- After restore, inspect `ServerIdentityReport.txt`. It records whether the name was requested, whether each image was present in the ZIP, whether the target has the required feature, and whether Discord accepted the upload.
+- Server name and standard icon require `Manage Server` (`MANAGE_GUILD`). Banner requires target feature `BANNER`; invite splash requires `INVITE_SPLASH`; discovery splash requires `DISCOVERABLE`. Animated icon/banner also require `ANIMATED_ICON`/`ANIMATED_BANNER`. A target server without the required entitlement cannot receive that image through the bot API.
+- Use a newly created backup ZIP for this release. An older ZIP whose manifest has `icon_asset`, `banner_asset`, or `splash_asset` set to null cannot recover image bytes that were never saved.
+
+9. LIMITATIONS
+Message history, thread contents, webhooks, integrations, managed roles, third-party bot dashboards, and some security/membership form fields not exposed by Discord's bot API cannot be copied. Boost/feature/permission requirements depend on the destination server.
+
+
+10. COMMON CONNECTION AND PERMISSION ERRORS
+==========================================
+4014 - Disallowed intent(s)
+- Open Developer Portal > your application > Bot > Privileged Gateway Intents.
+- Enable Server Members Intent and click Save Changes.
+- Fully close and restart the program.
+- 2FA does not cause this error. You do not need Presence or Message Content
+  intents; this program does not request them.
+
+4004 - Authentication failed
+- Check that the token belongs to the intended bot application.
+- Enter it without leading/trailing spaces. Never share the token.
+- If it was exposed, reset it in the Developer Portal.
+
+403 - Forbidden
+- Confirm the bot is present in both the source and target servers.
+- The bot needs the required server/channel/role management permissions.
+- Its highest role must be above the ordinary roles it needs to manage.
+- Administrator does not bypass Discord role hierarchy restrictions.
+- Inspect the endpoint/error details in the report and discord_api_debug.log.
+
+429 - Rate limited
+- Wait for Discord's Retry-After period. Using a new bot token or creating
+  another bot is not guaranteed to bypass a limit for the same target/endpoint.
+- The program checkpoints an accepted role and pauses before the next request.
+- Reopen with the same ZIP and target server, then choose RESUME.
+- Do not delete .restore_state or discord_api_debug.log.
+
+An image was not uploaded
+- Check whether the target server has the required Discord feature/Boost level.
+  If it does not, the image is skipped and reported.
+
+For further diagnosis, inspect discord_api_debug.log and RestoreReport_*.txt
+in the program folder. Redact guild, channel, and user IDs before sharing these
+files. Never share the bot token.
+
+Official Gateway Intent documentation:
+https://discord.com/developers/docs/events/gateway#gateway-intents
+
+
+CHANNEL ORDER AND PERMISSIONS
+=============================
+Channel ordering is applied separately from channel permission overwrites.
+The ordering request contains only channel IDs and positions; it does not
+rewrite role/member permission overwrites or category permission settings.
+If Discord rejects the ordering request, the restore records a warning and
+continues with member roles, server identity/images, AutoMod, and later stages.
+
+
+COPYING PUBLIC SERVERS
+----------------------
+A Discord server being public does not mean its complete configuration is publicly readable. A complete backup requires the bot to be a member of the source server and able to view the channels being copied. If the bot is not in the source server, a guild ID or invite link cannot provide roles, permission overwrites, private channels, or AutoMod configuration.
+
+Only a source-server administrator with the required permission can authorize adding the bot. Alternatively, the source owner/admin can create and share a ZIP backup or an available official server template. User-account tokens and self-bot automation are not used.
+
+During backup, channels the bot cannot view and possible Server Members Intent limitations are reported. Before target deletion, the tool checks channel-management permissions, role hierarchy, AutoMod access, and required server permissions. If a critical check fails, target cleanup is not started.

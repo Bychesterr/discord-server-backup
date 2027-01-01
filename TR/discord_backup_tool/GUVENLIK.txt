@@ -1,0 +1,5 @@
+# Güvenlik Politikası
+
+- Discord bot tokenlerini, `.env` dosyalarını, yedek ZIP'lerini, geri yükleme raporlarını, `.restore_state/`, `discord_api_debug.log` ve oluşturulan BotInstall HTML/TXT dosyalarını Git'e eklemeyin.
+- Güvenlik sorunlarını özel olarak şu adrese bildirin: thebychesterr@gmail.com. Canlı kimlik bilgileri veya özel sunucu yedekleri göndermeyin.
+- Araç yalnızca resmî Discord bot hesapları için tasarlanmıştır. Kullanıcı hesabı tokeni veya self-bot otomasyonu kullanmayın.

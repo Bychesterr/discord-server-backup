@@ -1,0 +1,144 @@
+KULLANIM KILAVUZU
+=================
+
+
+ZORUNLU: DISCORD SERVER MEMBERS INTENT
+=====================================
+Bu program Server Members Intent iznini HER ZAMAN ister. Bu ayar açılmadan bot
+Discord Gateway bağlantısını kuramaz ve 4014 Disallowed intent(s) hatası verir.
+
+Açmak için:
+1. https://discord.com/developers/applications adresini açın.
+2. Programda kullandığınız bot uygulamasını seçin.
+3. Sol menüden Bot sayfasını açın.
+4. Privileged Gateway Intents bölümünü bulun.
+5. Server Members Intent seçeneğini etkinleştirin.
+6. Save Changes düğmesine basın.
+7. Programı tamamen kapatıp yeniden başlatın; açık bağlantı yeni ayarı kendiliğinden almaz.
+
+Bu sürüm kodda GUILDS ve GUILD_MEMBERS intent'lerini ister. Presence Intent ve
+Message Content Intent bu program tarafından istenmez; bunları açmanız gerekmez.
+
+ÖNEMLİ: Bu, bot hesabında 2FA açıp kapatma ayarı değildir. 2FA, 4014 hatasının
+nedeni değildir. 4014, kodun istediği ayrıcalıklı intent'in Developer Portal'da
+etkin olmadığını veya uygulamaya bu erişimin verilmediğini belirtir.
+
+Eğer Server Members Intent seçeneği kilitliyse veya etkinleştirilemiyorsa,
+Discord Developer Support/Developer Portal üzerinden uygulamanın intent erişim
+durumunu kontrol edin. Intent erişimi Discord tarafından onay gerektiriyorsa
+onay alınmadan bağlantı kurulamaz.
+
+1. PROGRAMI BAŞLATMA
+- `Baslat.bat` dosyasını çalıştırın.
+- Bot tokenini gizli giriş alanına yapıştırın. Token dosyaya kaydedilmez.
+- Botun bulunduğu sunucular ve ID'leri listelenir.
+
+2. MENÜ
+1 = Seçilen sunucuyu ZIP olarak yedekle.
+2 = ZIP yedeğini seçilen hedef sunucuya temizleyerek geri yükle.
+3 = Kaynak sunucuyu yedekle ve başka sunucuya kopyala.
+4 = ZIP yedeğinden hedef sunucuya özel bot kurulum sayfası oluştur.
+0 = Çıkış.
+
+3. TEMİZ GERİ YÜKLEME
+- Kaynak sunucunun ZIP yedeğini alın.
+- Menü 2 veya 3'ü seçin ve hedef sunucu ID'sini girin.
+- Program silinecek kategori/kanal/normal rol/AutoMod sayısını gösterir.
+- Onay ekranında tam olarak `SIL VE YUKLE` yazın.
+- Hedefin desteklenen mevcut yapısı önce ayrı ZIP olarak yedeklenir.
+- Hedefteki botun yönetebildiği kanallar/kategoriler ve normal roller silinir; sonra kaynak roller sıfırdan oluşturulur, izinleri ve diğer desteklenen özellikleri aktarılır.
+- `@everyone`, botun kendi roller(ler)i ve Discord/entegrasyon tarafından yönetilen roller korunur.
+- Sonra kanal izinleri, sunucu ayarları, görseller, AutoMod ve diğer desteklenen öğeler yüklenir.
+
+UYARI: Silinen hedef kanallarının eski mesajları ve thread içerikleri kaybolur. Üyeler sunucudan çıkarılmaz. Mesaj geçmişi yedeklenmez.
+
+4. ROL SIRALAMASI
+- Kaynak roller alt->üst hiyerarşi sırasıyla kaydedilir.
+- Botun en yüksek rolü hedefte yönetilecek rollerin üzerinde olmalıdır.
+- Botun kendi rolleri ve Discord tarafından yönetilen roller silinemez. Bu roller kaynak hiyerarşisinde araya giriyorsa birebir genel sıra mümkün olmayabilir.
+- Geri yükleme `RoleOrderReport.txt` raporu oluşturur. MATCH: YES ise kopyalanabilen rollerin göreli sırası eşleşmiştir.
+
+5. SUNUCU GÖRSELLERİ
+- Statik sunucu simgesi PNG/JPEG olarak uygulanabilir. Animasyonlu simge için hedefte ANIMATED_ICON gerekir; yoksa ilk kare PNG uygulanır.
+- Banner için BANNER, animasyonlu banner için ayrıca ANIMATED_BANNER gerekir.
+- Davet splash için INVITE_SPLASH, keşif splash için DISCOVERABLE gerekir.
+- Discord hedef sunucuda ilgili özelliğe izin vermiyorsa görsel atlanır ve rapora yazılır.
+
+7. BOT KURULUMU
+- Geri yükleme sonunda botlar için yerel bir HTML sayfası açılır. Menü 4 ile eski ZIP yedeğinden tekrar oluşturabilirsiniz.
+- Her bot OAuth2 ekranında ayrı ayrı onaylanmalıdır. Sunucuyu Yönet izni gerekir. Public Bot kapalıysa yalnızca uygulama sahibi ekleyebilir.
+- Botların kendi panellerindeki log, ticket, kayıt, moderasyon ve otomatik rol ayarları genel olarak kopyalanamaz; sağlayıcının resmi dışa aktarma/API özelliği gerekir.
+
+8. RATE LIMIT VE HATA AYIKLAMA
+- Rol oluşturma yanıtında `X-RateLimit-Remaining=0` görülürse o HTTP 200 isteğiyle oluşturulan rol kaydedilir; bir sonraki role geçmeden işlem durur. `MAX_RATELIMIT_TIMEOUT_SECONDS` uzun iç beklemeyi sınırlamak için 60 saniyedir.
+- Devam kaydı `.restore_state/` içinde tutulur. Aynı hedef ve aynı ZIP ile programı yeniden açın; sorulduğunda `DEVAM` yazın. Hedef yeniden temizlenmez, kaydedilen roller atlanır ve eksik rollerden devam edilir.
+- V12.1.2 gibi eski sürümlerde yarım kalan işlemler, hedefte kanal yoksa ve oluşturulmuş roller kaynakla eşleşiyorsa otomatik algılanmaya çalışılır. Algılanırsa `DEVAM` seçin. En yeni `discord_api_debug.log` dosyasının aynı program klasöründe kalması gerekir.
+- Güncelleme yaparken ZIP içindeki `discord_backup_tool` klasörünün dosyalarını mevcut `discord_backup_tool` klasörüne kopyalayıp üzerine yazın; `discord_api_debug.log`, yedek ZIP’leri ve `.restore_state/` klasörünü silmeyin.
+- `discord_api_debug.log` rate-limit başlıklarını ve REST tanılamasını içerir. Paylaşmadan önce sunucu/kanal ID'lerini gözden geçirin. Token/Authorization başlığı loglanmaz.
+- `.restore_state/` yerel devam dosyalarını içerir; token saklamaz, ancak sunucu ve rol ID'leri içerir. GitHub'a veya herkese açık yerlere yüklemeyin.
+- `RestoreReport_*.txt` uygulanamayan öğeleri, `RoleOrderReport.txt` rol sırası kontrolünü gösterir.
+
+6. SUNUCU KİMLİĞİ VE GÖRSEL TANILAMASI
+- Yeni kaynak yedeği, kaynak sunucu adını kaydeder; simge, banner, davet splash ve keşif splash için hem yenilenmiş REST Guild bilgisini hem de Gateway önbelleğindeki Guild görsellerini kontrol eder.
+- Geri yüklemeden önce konsoldaki `Görsel kontrolü` satırını inceleyin. Bir öğe `yok` görünüyorsa o ZIP görsel baytlarını içermiyordur; kaynak sunucudaki görselleri kontrol edip yeni ZIP yedeği oluşturun.
+- Geri yükleme sonrasında `ServerIdentityReport.txt` dosyasını inceleyin. Dosya sunucu adının gönderilip gönderilmediğini, görselin ZIP içinde bulunup bulunmadığını, hedefte gerekli özelliğin olup olmadığını ve Discord'un yüklemeyi kabul edip etmediğini gösterir.
+- Sunucu adı ve normal simge için `Sunucuyu Yönet` (`MANAGE_GUILD`) gerekir. Banner için hedefte `BANNER`, davet splash için `INVITE_SPLASH`, keşif splash için `DISCOVERABLE` gerekir. Animasyonlu simge/banner için ayrıca `ANIMATED_ICON`/`ANIMATED_BANNER` gerekir. Gerekli hak/özellik hedefte yoksa bot API'si o görseli yükleyemez.
+- Bu sürümle yeni kaynak ZIP'i oluşturun. Önceki bir ZIP'in manifestinde `icon_asset`, `banner_asset` veya `splash_asset` null ise o yedekte hiç saklanmamış görsel baytları sonradan geri getirilemez.
+
+9. SINIRLAMALAR
+Mesaj geçmişi, thread içerikleri, webhook'lar, entegrasyonlar, yönetilen roller, üçüncü taraf bot panelleri ve Discord bot API'sinin açmadığı bazı güvenlik/üyelik formu alanları kopyalanamaz. Boost/feature/izin şartları hedef sunucuya göre değişir.
+
+
+10. SIK KARŞILAŞILAN BAĞLANTI VE İZİN HATALARI
+=============================================
+4014 - Disallowed intent(s)
+- Developer Portal > uygulamanız > Bot > Privileged Gateway Intents yolunu açın.
+- Server Members Intent seçeneğini etkinleştirip Save Changes'e basın.
+- Programı tamamen kapatıp yeniden başlatın.
+- 2FA bu hatanın nedeni değildir. Presence ve Message Content intent'lerini
+  açmanız gerekmez; program bunları istemez.
+
+4004 - Authentication failed
+- Bot tokeninin doğru uygulamaya ait olduğunu kontrol edin.
+- Tokeni başında/sonunda boşluk olmadan girin. Tokeni kimseyle paylaşmayın.
+- Token daha önce ifşa olduysa Developer Portal'dan yenileyin.
+
+403 - Forbidden
+- Botun kaynak ve hedef sunucuda bulunduğunu kontrol edin.
+- Hedefte botun gerekli sunucu/kanal/rol yönetim izinleri olmalıdır.
+- Botun en yüksek rolü, yönetmesi gereken normal rollerin üzerinde olmalıdır.
+- Administrator izni rol hiyerarşisi kuralını aşmaz.
+- Rapor ve discord_api_debug.log içindeki endpoint/hata ayrıntısını inceleyin.
+
+429 - Rate limited
+- Discord'un Retry-After süresi boyunca bekleyin; yeni bot tokeni kullanmak veya
+  başka bir bot oluşturmak aynı hedef/endpoint için garanti bir çözüm değildir.
+- Program kabul edilmiş rolü devam kaydına yazar ve sonraki isteğe geçmeden durur.
+- Aynı ZIP ve hedef sunucuyla tekrar açıp DEVAM seçeneğini kullanın.
+- .restore_state klasörünü veya discord_api_debug.log dosyasını silmeyin.
+
+Görsel yüklenmiyorsa
+- Hedef sunucunun ilgili Discord özelliğine/Boost seviyesine sahip olup olmadığını
+  kontrol edin. Gereken özellik yoksa görsel atlanır ve raporlanır.
+
+Daha fazla tanılama için aynı klasördeki discord_api_debug.log ve
+RestoreReport_*.txt dosyalarını inceleyin. Bu dosyaları paylaşmadan önce sunucu,
+kanal ve kullanıcı ID'lerini temizleyin; bot tokenini hiçbir zaman paylaşmayın.
+
+
+KANAL SIRALAMASI VE İZİNLER
+===========================
+Kanal sıralaması, kanal izin overwrite'larından ayrı uygulanır. Sıralama isteği
+yalnızca kanal ID'leri ve pozisyonları içerir; rol/üye kanal izinlerini veya
+kategori izin ayarlarını yeniden yazmaz. Discord sıralama isteğini reddederse
+uyarı kaydedilir ve üye rolleri, sunucu kimliği/görselleri, AutoMod ve sonraki
+aşamaların geri yüklenmesine devam edilir.
+
+
+HERKESE AÇIK SUNUCULARI KOPYALAMA
+--------------------------------
+Bir Discord sunucusunun herkese açık olması, sunucu yapılandırmasının tamamının dışarıdan okunabileceği anlamına gelmez. Eksiksiz yedek için botun kaynak sunucuda bulunması ve kopyalanacak kanalları görüntüleyebilmesi gerekir. Bot kaynak sunucuda değilse yalnızca sunucu ID'si veya davet bağlantısı ile roller, izinler, özel kanallar ve AutoMod ayarları alınamaz.
+
+Kaynak sunucuya bot ekleme işlemini yalnızca gerekli yetkiye sahip sunucu yöneticisi onaylayabilir. Alternatif olarak kaynak sunucu sahibi/yöneticisi bu araçla ZIP yedeği oluşturup paylaşabilir veya desteklenen resmi sunucu şablonunu paylaşabilir. Kullanıcı hesabı token'ı/self-bot otomasyonu kullanılmaz.
+
+Yedekleme sırasında botun göremediği kanal/kategoriler ve Server Members Intent kaynaklı eksikler uyarı olarak raporlanır. Hedefte silme başlamadan önce kanal yönetim izinleri, rol hiyerarşisi, AutoMod erişimi ve gerekli sunucu izinleri kontrol edilir. Kritik bir eksik varsa hedef temizliği başlatılmaz.

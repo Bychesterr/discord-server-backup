@@ -1,0 +1,8 @@
+LICENSE NOTICE (ENGLISH)
+=======================
+The original project code and documentation in this folder are offered under the PolyForm Noncommercial License 1.0.0, subject to its complete terms in LICENSE.
+Commercial use not already permitted by that license requires a separate written commercial license before use. The intended commercial model is a negotiated percentage of attributable revenue; no percentage is set in this release.
+Copyright (c) 2026-2027 ByChester
+Required Notice: Copyright (c) 2026-2027 ByChester
+See COMMERCIAL-LICENSING.md. Commercial licensing contact: thebychesterr@gmail.com.
+Third-party dependencies remain under their own licenses.

@@ -1,0 +1,14 @@
+RELEASE TEST CHECKLIST
+======================
+[ ] Ordinary target roles are deleted and recreated on a disposable test server.
+[ ] Role permissions, colors, icons, and hierarchy are verified.
+[ ] Bot-managed and Discord-managed roles are preserved.
+[ ] Channel/category structure and permission overwrites are verified.
+[ ] Server name, icon, banner, splash, and feature restrictions are checked.
+[ ] AutoMod, Community, welcome screen, and onboarding are tested.
+[ ] Inspect discord_api_debug.log if HTTP 429 occurs.
+[ ] Review RestoreReport and RoleOrderReport.
+[ ] Test both language packages on a clean Windows install.
+[ ] Use a disposable test server before touching a production server.
+
+[ ] Gateway connection and bot inventory tested with Server Members Intent enabled in the Developer Portal.
