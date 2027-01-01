@@ -26,7 +26,7 @@ The application does not have an in-program language selector in FIX3. Use the m
 
 Clean restore deletes manageable target channels/categories and ordinary roles. Existing messages in deleted channels are not backed up and will be lost. The tool creates a best-effort ZIP backup of the target before cleanup. `@everyone`, the bot's own roles, and Discord-/integration-managed roles are preserved. Discord permissions, role hierarchy, server feature entitlements, and API limitations still apply. Never use a user-account token.
 
-Test only on a disposable server first. The maintainer live-tested the English FIX3 copy flow on 2027-01-01. The Turkish package has been checked for source equivalence and static packaging, but has not had a separate live Discord run documented here. This is not a guarantee for every server configuration.
+Test only on a disposable server first. The maintainer tested both the English and Turkish FIX3 packages in a live Discord environment on 2027-01-01 and confirmed that both worked in the tested setup. This does not guarantee compatibility with every server configuration.
 
 ## Install
 
