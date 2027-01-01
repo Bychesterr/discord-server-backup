@@ -26,7 +26,7 @@ FIX3 sürümünde program içinde dil seçme menüsü yoktur. İstediğiniz dile
 
 Temiz geri yükleme, hedefte botun yönetebildiği kanal/kategorileri ve normal rolleri siler. Silinen kanallardaki eski mesajlar yedeklenmez ve kaybolur. Temizlikten önce hedef sunucunun desteklenen yapısı için mümkün olan bir ZIP yedeği alınır. `@everyone`, botun kendi rolleri ve Discord/entegrasyon tarafından yönetilen roller korunur. Discord izinleri, rol hiyerarşisi, sunucu özellikleri ve API sınırları geçerlidir. Kullanıcı hesabı tokeni kullanmayın.
 
-Önce geçici/test sunucusunda deneyin. Bakımcı İngilizce FIX3 kopyalama akışını 1 Ocak 2027 tarihinde canlı Discord üzerinde test etti. Türkçe paket kaynak eşdeğerliği ve statik paket kontrollerinden geçti; ayrıca canlı Discord testi burada belgelenmemiştir. Bu sonuç her sunucu yapılandırması için garanti değildir.
+Önce geçici/test sunucusunda deneyin. Bakımcı, İngilizce ve Türkçe FIX3 paketlerinin ikisini de 1 Ocak 2027 tarihinde canlı Discord ortamında test etti ve her ikisinin de test edilen yapılandırmada çalıştığını doğruladı. Bu sonuç her sunucu yapılandırması için garanti değildir.
 
 ## Kurulum
 
